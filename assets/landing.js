@@ -6,7 +6,6 @@
   var FRAME_W = 414; // 390 screen + 12px bezel each side
   var FRAME_H = 868; // 844 screen + 12px bezel each side
   var MIN_SCALE = 0.5;
-  var BOTTOM_ROOM = 20;
 
   var stage = document.getElementById('demo');
   var phones = stage.querySelector('.phones');
@@ -24,53 +23,27 @@
   };
 
   var narrow = window.matchMedia('(max-width: 819.98px)');
-  var wide = window.matchMedia('(min-width: 1080px)');
+  var wide = window.matchMedia('(min-width: 1180px)');
 
   /* ---------- Sizing ----------
      Each phone is drawn at its real size (414 x 868) and shrunk with transform: scale(--s).
      Its .slot is sized to the scaled box, so the page lays out around what you actually see. */
 
-  function setScale(s) {
-    phones.style.setProperty('--s', s.toFixed(4));
-  }
-
-  function captionRoom() {
-    var room = 0;
-    phones.querySelectorAll('.device').forEach(function (device) {
-      var slot = device.querySelector('.slot');
-      room = Math.max(room, device.offsetHeight - slot.offsetHeight);
-    });
-    return room;
-  }
-
   function layout() {
-    var width = stage.clientWidth;
+    var house = phones.querySelector('.device:not([hidden]) .inside');
+    [].forEach.call(phones.querySelectorAll('.inside'), function (el) { if (el.clientWidth) house = el; });
+    var width = house.clientWidth;
     if (!width) return;
-
-    if (narrow.matches) {
-      // One phone at a time, filling the width.
-      setScale(Math.min(1, width / FRAME_W));
-      return;
+    var pad = getComputedStyle(house);
+    var room = width - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    var s;
+    if (wide.matches) {
+      // Beside the name and buttons, which need 224px; as tall as the window comfortably allows.
+      s = Math.min((room - 224 - 26) / FRAME_W, Math.max(0.68, (window.innerHeight - 200) / FRAME_H), 0.86);
+    } else {
+      s = Math.min(1, room / FRAME_W);
     }
-
-    var gap = parseFloat(getComputedStyle(phones).columnGap) || 28;
-    var byWidth = Math.min(1, (width - gap) / (2 * FRAME_W));
-    var s = byWidth;
-
-    // Fit the whole phone and its caption in the window. Two passes, because the
-    // captions wrap differently once the phones change width.
-    for (var pass = 0; pass < 2; pass++) {
-      setScale(s);
-      var top = wide.matches ? stickyTop() : 24;
-      var above = phones.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-      var avail = window.innerHeight - top - above - captionRoom() - BOTTOM_ROOM;
-      s = Math.max(MIN_SCALE, Math.min(byWidth, avail / FRAME_H));
-    }
-    setScale(s);
-  }
-
-  function stickyTop() {
-    return parseFloat(getComputedStyle(stage).top) || 24;
+    phones.style.setProperty('--s', Math.max(MIN_SCALE, s).toFixed(4));
   }
 
   var queued = false;
@@ -101,6 +74,7 @@
       switchBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', String(b === btn));
       });
+      queueLayout();
     });
   });
 
@@ -209,7 +183,7 @@
     } catch (err) {
       if (window.console) console.error('Amaranthine demo: first load failed', err);
       setBusy(false);
-      setStatus('Rose’s family didn’t load. Press “Load Rose’s family” to try again.', '');
+      setStatus('Rose’s family didn’t load. Press “Put Rose’s family back” to try again.', '');
     }
   }
 
@@ -251,12 +225,13 @@
         phones.setAttribute('data-active', name);
         switchBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === name)); });
       }
+      queueLayout();
       var device = frame.closest('.device');
       document.querySelectorAll('.device').forEach(function (d) { d.classList.remove('is-pointed'); });
       device.classList.add('is-pointed');
       window.clearTimeout(pointTimer);
       pointTimer = window.setTimeout(function () { device.classList.remove('is-pointed'); }, 2200);
-      device.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      device.querySelector('.slot').scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   });
 

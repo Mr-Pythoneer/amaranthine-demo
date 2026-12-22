@@ -1,152 +1,111 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amaranthine: try the app</title>
-  <meta name="description" content="Amaranthine helps a grandparent with memory loss spend a few minutes a day with her own family’s photos. Try both phones, hers and her daughter’s, right here in the browser.">
-  <meta name="theme-color" content="#FCF0CF">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Amaranthine: try the app">
-  <meta property="og:description" content="A few minutes a day with her family’s photos, for a grandparent with memory loss. Try both phones in the browser.">
-  <meta property="og:url" content="https://mr-pythoneer.github.io/amaranthine-demo/">
-  <meta property="og:image" content="https://mr-pythoneer.github.io/amaranthine-demo/assets/icon.png">
-  <meta property="og:image:alt" content="The Amaranthine lotus">
-  <meta name="twitter:card" content="summary">
-
-  <link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-  <link rel="stylesheet" href="assets/landing.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaranthine: try both phones</title>
+<meta name="description" content="Amaranthine brings a grandparent a little visit from the family every day. Try both phones, the grandmother’s and her daughter’s, right here in your browser.">
+<meta name="theme-color" content="#A5D3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amaranthine: try both phones">
+<meta property="og:description" content="Two houses, two phones, one family. Try the app in your browser.">
+<meta property="og:url" content="https://mr-pythoneer.github.io/amaranthine-demo/">
+<meta property="og:image" content="https://mr-pythoneer.github.io/amaranthine-demo/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/house.css">
+<link rel="stylesheet" href="assets/landing.css">
 </head>
 <body>
-  <a class="skip" href="#demo">Skip to the phones</a>
-
-  <main id="main">
-    <div class="fold">
-
-      <div class="side">
-        <header class="intro">
-          <p class="brand">
-            <img src="assets/lotus.svg" alt="" width="44" height="44">
-            <span class="wordmark">Amaranthine</span>
-          </p>
-          <h1>A few minutes a day with her family’s photos, for a grandparent with memory loss.</h1>
-          <p class="lede">Two phones, one family. <strong>Rose</strong> (left) is the grandmother. <strong>Anna</strong> (right) is her daughter, who set the app up. Both are live: tap them like real phones.</p>
-          <button type="button" class="btn btn-video" id="watch-video">
-            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.1-5.8a.8.8 0 0 0 0-1.4L7.2 3.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></svg>
-            Watch the 80-second demo
-          </button>
-        </header>
-
-        <section class="tries" aria-labelledby="tries-title">
-          <h2 id="tries-title">Or try it yourself</h2>
-          <ol class="steps">
-            <li>
-              <span class="step-title">Rose’s daily visit</span>
-              Four of her own family photos. Tap any name: whatever she picks, she’s shown who it is, never told she’s wrong.
-              <button type="button" class="btn btn-step" data-go="rose" data-path="/grand/visit">Show me on Rose’s phone</button>
-            </li>
-            <li>
-              <span class="step-title">Ask about her family</span>
-              Tap “Who are my grandchildren?”. The answer is read aloud, and it comes only from what Anna entered.
-              <button type="button" class="btn btn-step" data-go="rose" data-path="/grand/talk">Show me on Rose’s phone</button>
-            </li>
-            <li>
-              <span class="step-title">The family’s side</span>
-              Anna sees everything the app knows about her mother, and can fix or remove any of it.
-              <button type="button" class="btn btn-step" data-go="anna" data-path="/family/facts">Show me on Anna’s phone</button>
-            </li>
-          </ol>
-        </section>
-
-        <div class="controls" role="group" aria-label="Demo controls" aria-controls="demo">
-          <p class="status" id="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="status-text">Getting the phones ready…</span></p>
-          <p class="privacy">Runs entirely in your browser. Nothing is uploaded.</p>
-          <p class="reset-row">
-            <button type="button" class="link-btn" id="load-family" disabled>Reset Rose’s family</button>
-            <span aria-hidden="true">·</span>
-            <button type="button" class="link-btn" id="start-fresh" disabled>Start from scratch (try the setup)</button>
-          </p>
-        </div>
+<a class="skip" href="#demo">Skip to the phones</a>
+<main id="main">
+  <header class="intro wrap">
+    <a class="mark" href="https://mr-pythoneer.github.io/amaranthine/" aria-label="Amaranthine home"><svg class="art " aria-hidden="true"><use href="assets/house.svg#lotus"/></svg><span>AMARANTHINE</span></a>
+    <div class="title">
+      <h1>Two houses, two phones, one family.</h1>
+      <div>
+        <p>Both phones really work. Tap around as Rose, then see what her daughter sees.</p>
+        <button type="button" class="btn" id="watch-video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.1-5.8a.8.8 0 0 0 0-1.4L7.2 3.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></svg>Watch the short video</button>
       </div>
-
-      <section class="stage" id="demo" aria-labelledby="stage-title" aria-busy="true" tabindex="-1">
-        <h2 id="stage-title" class="visually-hidden">The two phones</h2>
-
-        <div class="switch" role="group" aria-label="Show phone">
-          <button type="button" class="switch-btn" data-show="rose" aria-pressed="true">Rose <span>grandparent</span></button>
-          <button type="button" class="switch-btn" data-show="anna" aria-pressed="false">Anna <span>family</span></button>
-        </div>
-
-        <p class="stage-problem" id="stage-problem" role="alert" hidden></p>
-
-        <div class="phones" data-active="rose">
-          <figure class="device" data-phone="rose">
-            <div class="slot">
-              <div class="phone">
-                <div class="screen">
-                  <div class="placeholder" aria-hidden="true">
-                    <img src="assets/lotus.svg" alt="" width="64" height="64">
-                    <p class="placeholder-text">Getting Rose’s phone ready…</p>
-                  </div>
-                  <iframe id="frame-rose" data-src="app/?phone=rose" title="Rose’s phone, grandparent mode (live demo)" allow="microphone; autoplay"></iframe>
-                </div>
-              </div>
-            </div>
-            <figcaption>
-              <span class="device-name">Rose’s phone · Grandparent mode</span>
-              <span class="device-note">She turns four photo pages a day and asks about her family out loud.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="device" data-phone="anna">
-            <div class="slot">
-              <div class="phone">
-                <div class="screen screen-family">
-                  <div class="placeholder" aria-hidden="true">
-                    <img src="assets/lotus.svg" alt="" width="64" height="64">
-                    <p class="placeholder-text">Getting Anna’s phone ready…</p>
-                  </div>
-                  <iframe id="frame-anna" data-src="app/?phone=anna" title="Anna’s phone, family mode (live demo)" allow="microphone; autoplay"></iframe>
-                </div>
-              </div>
-            </div>
-            <figcaption>
-              <span class="device-name">Anna’s phone · Family mode</span>
-              <span class="device-note">She sets Rose up, adds photos and facts, and answers what Rose asked.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
     </div>
+  </header>
 
-    <section class="prose" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
-      <div class="prose-body">
-        <p><strong>The family sets her up once:</strong> 24 short questions and some photos, about ten minutes.</p>
-        <p><strong>The app turns that into a three-minute daily visit</strong> of her own photos. It never keeps score, and it quietly brings back the faces she’s starting to forget.</p>
-        <p><strong>She can ask about her family any time,</strong> out loud. If the app doesn’t know, it says “Let’s ask your family”, and the question shows up on Anna’s phone.</p>
-        <p class="fine">A prototype: the AI and backend here are simple stand-ins running in your browser. The family is made up, and the photos are licensed stock and public-domain images.</p>
+  <section class="stage" id="demo" aria-labelledby="stage-title" aria-busy="true" tabindex="-1">
+    <h2 id="stage-title" class="visually-hidden">The two phones</h2>
+    <div class="switch" role="group" aria-label="Which house">
+      <button type="button" class="switch-btn" data-show="rose" aria-pressed="true">Rose’s house</button>
+      <button type="button" class="switch-btn" data-show="anna" aria-pressed="false">Anna’s house</button>
+    </div>
+    <p class="stage-problem" id="stage-problem" role="alert" hidden></p>
+
+    <div class="phones" data-active="rose">
+      <article class="device rose" data-phone="rose" aria-labelledby="n-rose">
+        <svg class="roof" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M452 60 V6 H506 V80" fill="#9A4B25"/><path d="M4 94 L300 6 L596 94 Z" fill="#C73E2E"/></svg>
+        <div class="inside">
+          <div class="who">
+            <span class="frame oval" style="--fc:#25694D"><span class="mat"><img src="assets/rose.jpg" alt="" width="576" height="720"></span></span>
+            <h2 id="n-rose">Rose</h2>
+            <p>She’s 78. Each day she looks through a few family photos.</p>
+            <button type="button" class="btn" data-go="rose" data-path="/grand/visit">Take today’s visit</button>
+            <button type="button" class="btn" data-go="rose" data-path="/grand/talk">Ask about the family</button>
+            <div class="things"><svg class="art cat" aria-hidden="true"><use href="assets/house.svg#cat"/></svg><svg class="art cup" aria-hidden="true"><use href="assets/house.svg#cup"/></svg></div>
+          </div>
+          <div class="slot"><div class="phone"><div class="screen">
+            <div class="placeholder" aria-hidden="true"><img src="assets/lotus.svg" alt="" width="64" height="64"><p class="placeholder-text">Getting Rose’s phone ready…</p></div>
+            <iframe id="frame-rose" data-src="app/?phone=rose" title="Rose’s phone, the grandparent’s side (live demo)" allow="microphone; autoplay"></iframe>
+          </div></div></div>
+        </div>
+        <div class="boards" aria-hidden="true"></div>
+      </article>
+
+      <article class="device anna" data-phone="anna" aria-labelledby="n-anna">
+        <svg class="roof" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M4 94 V52 L560 8 L596 20 V94 Z" fill="#2C5FA0"/></svg>
+        <div class="inside">
+          <div class="slot"><div class="phone"><div class="screen screen-family">
+            <div class="placeholder" aria-hidden="true"><img src="assets/lotus.svg" alt="" width="64" height="64"><p class="placeholder-text">Getting Anna’s phone ready…</p></div>
+            <iframe id="frame-anna" data-src="app/?phone=anna" title="Anna’s phone, the family’s side (live demo)" allow="microphone; autoplay"></iframe>
+          </div></div></div>
+          <div class="who">
+            <span class="frame sq" style="--fc:#C8763A"><span class="mat"><img src="assets/anna-1.jpg" alt="" width="576" height="720"></span></span>
+            <h2 id="n-anna">Anna</h2>
+            <p>Rose’s daughter. She added the photos and stories. Anything the app can’t answer comes to her.</p>
+            <button type="button" class="btn" data-go="anna" data-path="/family/facts">See what she wrote</button>
+            <button type="button" class="btn" data-go="anna" data-path="/family/asked">See what Rose asked</button>
+            <div class="things"><svg class="art mug" aria-hidden="true"><use href="assets/house.svg#mug"/></svg><svg class="art horse" aria-hidden="true"><use href="assets/house.svg#horse"/></svg></div>
+          </div>
+        </div>
+        <div class="boards" aria-hidden="true"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="garden" aria-label="About this demo">
+    <div class="wrap">
+      <div class="controls" role="group" aria-label="Demo controls" aria-controls="demo">
+        <p class="status" id="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="status-text">Getting the phones ready…</span></p>
+        <button type="button" class="link-btn" id="load-family" disabled>Put Rose’s family back</button>
+        <button type="button" class="link-btn" id="start-fresh" disabled>Empty both phones and try the setup</button>
       </div>
-    </section>
+      <div class="about">
+        <div>
+          <h2>Like it? The real one’s free.</h2>
+          <a class="btn main" href="https://apps.apple.com/app/id6842224543" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.31-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.49 2.57-1.23z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+        </div>
+        <div>
+          <p>Everything here runs inside your browser, and we never see what you type. If you use the microphone, your browser turns the speech into words. This is an earlier build, so the App Store version looks a little different.</p>
+          <p>Rose’s family is made up. The photos are licensed stock and public-domain pictures (<a href="seed/CREDITS.md">credits</a>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <dialog class="video-dialog" id="video-dialog" aria-label="Amaranthine demo video">
-      <video id="demo-video" src="assets/amaranthine-demo.mp4" poster="assets/amaranthine-demo-poster.jpg" controls playsinline preload="none"></video>
-      <form method="dialog"><button class="btn btn-quiet" type="submit">Close</button></form>
-    </dialog>
-  </main>
-
-  <footer class="footer">
-    <p><img src="assets/lotus.svg" alt="" width="22" height="22"> Amaranthine · a student project · 2026</p>
-  </footer>
-
-  <script src="assets/demo-api.js"></script>
-  <script src="assets/landing.js"></script>
+  <dialog class="video-dialog" id="video-dialog" aria-label="Amaranthine demo video">
+    <video id="demo-video" src="assets/amaranthine-demo.mp4" poster="assets/amaranthine-demo-poster.jpg" controls playsinline preload="none"></video>
+    <form method="dialog"><button class="btn" type="submit">Close</button></form>
+  </dialog>
+</main>
+<script src="assets/demo-api.js"></script>
+<script src="assets/landing.js"></script>
 </body>
 </html>
